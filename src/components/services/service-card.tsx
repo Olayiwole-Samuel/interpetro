@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -8,7 +9,6 @@ import {
   Building2,
   Truck,
   Warehouse,
-  Tool,
   Drill,
   Flame,
   LineChart,
@@ -27,7 +27,6 @@ const iconMap: Record<string, LucideIcon> = {
   Building2,
   Truck,
   Warehouse,
-  Tool,
   Drill,
   Flame,
   LineChart,
@@ -51,9 +50,11 @@ export function ServiceCard({ title, icon }: ServiceCardProps) {
       <div className="h-14 w-14 rounded-lg bg-brand-blue/10 flex items-center justify-center mb-5 group-hover:bg-brand-blue/20 transition-colors duration-300">
         <Icon className="h-7 w-7 text-brand-blue" />
       </div>
+
       <h3 className="text-2xl font-bold text-ink leading-tight group-hover:text-brand-blue transition-colors duration-300">
         {title}
       </h3>
     </Card>
   );
 }
+
