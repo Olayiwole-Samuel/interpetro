@@ -1,58 +1,61 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
-import {
-  Fuel,
-  Wrench,
-  Zap,
-  HardHat,
-  Building2,
-  Truck,
-  Warehouse,
-  Drill,
-  Flame,
-  LineChart,
-  Network,
-  ShieldCheck,
-  type LucideIcon,
-} from 'lucide-react';
+import { PageHero } from '@/components/layout/page-hero';
+import { FadeUp } from '@/components/motion/fade-up';
+import { RevealGroup } from '@/components/motion/reveal-group';
+import { Button } from '@/components/ui/button';
+import { ServiceCard } from '@/components/services/service-card';
+import { services } from '@/lib/site-data';
 
-import { Card } from '@/components/ui/card';
-
-const iconMap: Record<string, LucideIcon> = {
-  Fuel,
-  Wrench,
-  Zap,
-  HardHat,
-  Building2,
-  Truck,
-  Warehouse,
-  Drill,
-  Flame,
-  LineChart,
-  Network,
-  ShieldCheck,
+export const metadata: Metadata = {
+  title: 'Our Services',
+  description:
+    'Petroleum products supply, equipment supply, fuel management, construction, industrial energy solutions, logistics, storage, and facility maintenance.',
 };
 
-interface ServiceCardProps {
-  title: string;
-  icon: string;
-  // ❌ No summary prop
-}
-
-export function ServiceCard({ title, icon }: ServiceCardProps) {
-  const Icon = iconMap[icon] ?? Wrench;
-
+// ✅ FIXED: Added default export for the page
+export default function ServicesPage() {
   return (
-    <Card
-      data-reveal
-      className="group p-8 flex flex-col items-center text-center hover:shadow-elevated hover:-translate-y-1.5 transition-all duration-300"
-    >
-      <div className="h-14 w-14 rounded-lg bg-brand-blue/10 flex items-center justify-center mb-5 group-hover:bg-brand-blue/20 transition-colors duration-300">
-        <Icon className="h-7 w-7 text-brand-blue" />
-      </div>
-      <h3 className="text-2xl font-bold text-ink leading-tight group-hover:text-brand-blue transition-colors duration-300">
-        {title}
-      </h3>
-    </Card>
+    <>
+      <PageHero
+        eyebrow="What We Do"
+        title="Services Across the Energy Value Chain"
+        description="From upstream development to trading and infrastructure, our teams deliver energy solutions with discipline and care."
+      />
+
+      <section className="section bg-white">
+        <div className="container-narrow">
+          <RevealGroup className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {services.map((service) => (
+              <ServiceCard
+                key={service.slug}
+                title={service.title}
+                icon={service.icon}
+              />
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      <section className="relative bg-brand-blue overflow-hidden">
+        <div className="container-narrow py-24 text-center">
+          <FadeUp>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white max-w-xl mx-auto leading-tight">
+              Looking for a partner across the value chain?
+            </h2>
+            <p className="mt-4 text-white/80 max-w-lg mx-auto">
+              Speak with our team about exploration, gas development, trading, or
+              infrastructure opportunities.
+            </p>
+            <div className="mt-9">
+              <Button asChild variant="accent" size="lg">
+                <Link href="/contact">Speak to Our Team About Our Services</Link>
+              </Button>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+    </>
   );
 }
