@@ -14,9 +14,6 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] gap-12 lg:gap-8">
           <div>
             <Logo />
-            <p className="mt-5 text-sm leading-relaxed max-w-xs">
-              {siteConfig.description}
-            </p>
             <div className="flex items-center gap-3 mt-6">
               {[Linkedin, Twitter, Facebook].map((Icon, i) => (
                 <a

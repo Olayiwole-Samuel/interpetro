@@ -39,6 +39,14 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // ✅ CHANGED: Added "Contact" to navLinks for display in desktop and mobile menus
+  // The navLinks array in site-data.ts now has: Home, About, Services
+  // We need to add Contact to the navigation display
+  const displayNavLinks = [
+    ...navLinks,
+    { label: 'Contact', href: '/contact' },
+  ];
+
   return (
     <header
       className={cn(
@@ -62,7 +70,7 @@ export function Navbar() {
         {/* Desktop Navigation */}
         <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
-            {navLinks.map((link) => {
+            {displayNavLinks.map((link) => {
               const active = pathname === link.href;
 
               return (
@@ -124,7 +132,7 @@ export function Navbar() {
             </SheetTitle>
 
             <nav className="flex flex-col gap-1">
-              {navLinks.map((link) => (
+              {displayNavLinks.map((link) => (
                 <SheetClose asChild key={link.href}>
                   <Link
                     href={link.href}

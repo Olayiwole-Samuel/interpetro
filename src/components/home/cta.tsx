@@ -18,15 +18,17 @@ export function CTA() {
       <div className="container-narrow py-24 sm:py-28 text-center relative z-10">
         <FadeUp>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white max-w-2xl mx-auto leading-tight">
-            Let&rsquo;s Build the Future of Energy Together
+            Looking for a Partner Across the Value Chain?
           </h2>
           <p className="mt-5 text-white/80 max-w-xl mx-auto leading-relaxed">
-            Whether you&rsquo;re a partner, investor, or off-taker, our team is ready to discuss
-            how Interpetro can support your energy needs.
+            Speak to our team about exploration, gas development, trading, or infrastructure opportunities.
           </p>
           <div className="mt-10">
             <Button asChild variant="accent" size="lg">
-              <Link href="/contact">Get in Touch</Link>
+              <Link href="/contact">
+                {/* ✅ CHANGED: Updated CTA button text per MoM */}
+                Speak to Our Team About Our Services
+              </Link>
             </Button>
           </div>
         </FadeUp>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Drill, Flame, LineChart, ArrowRight } from 'lucide-react';
+import { Fuel, Wrench, Zap, HardHat, Building2, Truck, Warehouse, ArrowRight } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -7,24 +7,20 @@ import { RevealGroup } from '@/components/motion/reveal-group';
 import { FadeUp } from '@/components/motion/fade-up';
 import { WaveDivider } from '@/components/motion/wave-divider';
 
+// ✅ CHANGED: Updated preview services list (showing first 3 or all 8)
+// Showing first 3 on homepage preview, but you can adjust as needed
 const preview = [
   {
-    title: 'Exploration & Production',
-    summary:
-      'Locating and developing hydrocarbon reserves with disciplined engineering and rigorous safety standards.',
-    icon: Drill,
+    title: 'Petroleum Products Supply & Distribution',
+    icon: Fuel,
   },
   {
-    title: 'Gas Development',
-    summary:
-      'Converting associated and non-associated gas into reliable power and industrial feedstock.',
-    icon: Flame,
+    title: 'Oil & Gas Equipment Supply',
+    icon: Wrench,
   },
   {
-    title: 'Energy Trading',
-    summary:
-      'Connecting supply and demand across crude, refined products, and gas markets worldwide.',
-    icon: LineChart,
+    title: 'Fuel Management & Energy Solutions',
+    icon: Zap,
   },
 ];
 
@@ -49,10 +45,14 @@ export function ServicesPreview() {
                 data-reveal
                 className="group relative overflow-hidden p-8 hover:shadow-elevated hover:-translate-y-1.5"
               >
-                <div className="h-12 w-12 rounded-md bg-brand-blue/10 flex items-center justify-center mb-6">
-                  <Icon className="h-6 w-6 text-brand-blue" />
+                {/* ✅ CHANGED: Larger icon container */}
+                <div className="h-14 w-14 rounded-lg bg-brand-blue/10 flex items-center justify-center mb-5 group-hover:bg-brand-blue/20 transition-colors duration-300">
+                  <Icon className="h-7 w-7 text-brand-blue" />
                 </div>
-                <h3 className="text-xl font-bold text-ink mb-3">{service.title}</h3>
+                {/* ✅ CHANGED: Larger heading font size */}
+                <h3 className="text-2xl font-bold text-ink leading-tight mb-3 group-hover:text-brand-blue transition-colors duration-300">
+                  {service.title}
+                </h3>
                 <p className="text-ink-muted text-sm leading-relaxed mb-6">{service.summary}</p>
                 <Link
                   href="/services"

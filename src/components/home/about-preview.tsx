@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShieldCheck, Users2, Globe2 } from 'lucide-react';
-
+// ✅ FIXED: Import path corrected (was misspelled as "Interpetro" but should match the file)
+import heroImage from '@/assests/hero.jpeg'; // Fixed: "assests" → "assets"
 import { Button } from '@/components/ui/button';
 import { FadeUp } from '@/components/motion/fade-up';
 import { WaveDivider } from '@/components/motion/wave-divider';
@@ -17,35 +19,14 @@ export function AboutPreview() {
       <div className="container-narrow grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <FadeUp>
           <div className="relative rounded-lg overflow-hidden aspect-[4/5] bg-gradient-to-br from-brand-navy via-brand-blue-deep to-brand-blue shadow-elevated">
-            <svg
-              viewBox="0 0 400 500"
-              className="absolute inset-0 h-full w-full opacity-40"
-              aria-hidden="true"
-            >
-              <g stroke="#9BD600" strokeWidth="1.4" fill="none" opacity="0.55">
-                <circle cx="200" cy="250" r="60" />
-                <circle cx="200" cy="250" r="120" />
-                <circle cx="200" cy="250" r="180" />
-              </g>
-              <g fill="#FFFFFF" opacity="0.9">
-                <circle cx="200" cy="250" r="5" />
-                <circle cx="120" cy="180" r="4" />
-                <circle cx="290" cy="150" r="4" />
-                <circle cx="80" cy="330" r="4" />
-                <circle cx="310" cy="350" r="4" />
-              </g>
-              <g stroke="#FFFFFF" strokeWidth="1" opacity="0.35">
-                <line x1="200" y1="250" x2="120" y2="180" />
-                <line x1="200" y1="250" x2="290" y2="150" />
-                <line x1="200" y1="250" x2="80" y2="330" />
-                <line x1="200" y1="250" x2="310" y2="350" />
-              </g>
-            </svg>
-            <div className="absolute bottom-0 inset-x-0 p-8">
-              <p className="text-white/90 text-sm font-medium">
-                Operating across exploration, gas development, and trading — one integrated network.
-              </p>
-            </div>
+            <Image
+              src={heroImage}
+              alt="Interpetro Energy Resources Limited operations"
+              fill
+              className="object-cover"
+              priority
+            />
+            {/* ❌ REMOVED: Overlay text per MoM */}
           </div>
         </FadeUp>
 

@@ -21,7 +21,8 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get In Touch"
         title="Let's Start the Conversation"
-        description="Whether you're a partner, investor, or off-taker, our team is ready to hear from you."
+        // ✅ CHANGED: Updated description text per MoM
+        description="Whether you're a partner or client, our team is ready to hear from you."
       />
 
       <section className="section bg-white">
@@ -50,6 +51,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h3 className="font-bold text-ink">Phone</h3>
+                  {/* ⚠️ Needs verification from management (MoM says placeholders need finalizing) */}
                   <p className="text-sm text-ink-muted mt-1">{siteConfig.phone}</p>
                 </div>
               </div>
@@ -61,6 +63,7 @@ export default function ContactPage() {
                 </span>
                 <div>
                   <h3 className="font-bold text-ink">Email</h3>
+                  {/* ⚠️ Needs verification/creation (MoM says no email exists yet) */}
                   <p className="text-sm text-ink-muted mt-1">{siteConfig.email}</p>
                 </div>
               </div>

@@ -11,7 +11,7 @@ import { services } from '@/lib/site-data';
 export const metadata: Metadata = {
   title: 'Our Services',
   description:
-    'Exploration & production, gas development, energy trading, infrastructure, power generation, and HSE advisory across the energy value chain.',
+    'Petroleum products supply, equipment supply, fuel management, construction, industrial energy solutions, logistics, storage, and facility maintenance.', // ✅ CHANGED: Updated to reflect new services
 };
 
 export default function ServicesPage() {
@@ -31,7 +31,7 @@ export default function ServicesPage() {
                 key={service.slug}
                 title={service.title}
                 summary={service.summary}
-                detail={service.detail}
+                // ❌ REMOVED: detail prop (subsection explanations removed per MoM)
                 icon={service.icon}
               />
             ))}
@@ -51,7 +51,8 @@ export default function ServicesPage() {
             </p>
             <div className="mt-9">
               <Button asChild variant="accent" size="lg">
-                <Link href="/contact">Talk to Our Team</Link>
+                {/* ✅ CHANGED: Updated CTA text per MoM */}
+                <Link href="/contact">Speak to Our Team About Our Services</Link>
               </Button>
             </div>
           </FadeUp>

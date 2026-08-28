@@ -20,7 +20,8 @@ export function Hero() {
         <FadeUp immediate delay={0}>
           <span className="eyebrow text-brand-green inline-flex items-center gap-2 mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-green" />
-            Integrated Energy &middot; Africa
+            {/* ✅ CHANGED: Removed "Africa" to reflect global focus */}
+            Integrated Energy &middot; Global
           </span>
         </FadeUp>
 
@@ -30,10 +31,13 @@ export function Hero() {
         />
 
         <FadeUp immediate delay={0.55} className="mt-8 max-w-xl">
+          {/* ✅ CHANGED: Replaced with new intro paragraph from MoM */}
           <p className="text-white/75 text-lg leading-relaxed">
-            Interpetro Energy Resources Limited delivers reliable, responsibly developed energy
-            across exploration, gas development, and trading — built on long-term partnerships
-            that power industry, communities, and growth across the continent.
+            At Inter Petro, we move products and connect energy to opportunity.
+            From dependable petroleum supply and distribution to integrated
+            energy solutions, we are committed to delivering reliable products,
+            responsive service, and lasting value to customers across the energy
+            and industrial sectors.
           </p>
         </FadeUp>
 
