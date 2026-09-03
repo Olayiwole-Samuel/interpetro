@@ -46,7 +46,7 @@ export default function AboutPage() {
             </p>
             {/* ✅ FIXED: Escaped apostrophe with &apos; */}
             <p className="mt-4 text-ink-muted leading-relaxed">
-              Inter Petrol is a dynamic petroleum and energy solutions company dedicated to
+              Inter Petro is a dynamic petroleum and energy solutions company dedicated to
               providing reliable, efficient, and customer-focused solutions across the
               energy value chain.
             </p>
